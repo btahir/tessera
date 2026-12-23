@@ -15,6 +15,7 @@ export default {
     },
   },
   services: {
-    analytics: { retentionDays: 365 },
+    // Knows a returning visitor by the first-visit cookie, never set in the EU, EEA or UK. The privacy page says so.
+    analytics: { retentionDays: 365, attribution: { firstVisitCookie: "outside-eu" } },
   },
 };

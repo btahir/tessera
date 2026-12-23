@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  title="Privacy · Tessera"
+  description="What the Tessera site counts, the one cookie it sets and how to opt out."
+  path="/privacy/"
+  image="/og/home.png"
+  imageAlt="The Tessera plates in a grid"
+  ld={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy' }}
+>
+  <section class="wrap privacy">
+    <h1>Privacy</h1>
+    <p>This page covers the website. The themes themselves send us nothing.</p>
+    <p>Our host, ShipTiffin, counts visits and clicks: the page, the site that sent you, your country and your type of browser. Those counts hold no names, email addresses or IP addresses. Server logs, which do include IP addresses, are kept for 30 days to fix problems and stop abuse. We show no ads and sell nothing about you.</p>
+    <p>We set one first-party cookie, <code>tiffin_first_visit</code>, for 90 days. It holds a random code and no personal details. It shows us which site or campaign first sent you and when you come back, so we can tell new visitors from returning ones. Only this site can read it. It is never shared or used across sites, and we don’t set it for visitors in the EU, EEA or UK. To opt out, turn on Global Privacy Control in your browser or use the <a href="/_tiffin/opt-out">opt-out page</a>.</p>
+    <p>If you ask a question in the chat, we keep the conversation so we can answer it and improve the site.</p>
+    <p>Questions? Write to <a href="mailto:hello@shiptiffin.com">hello@shiptiffin.com</a>.</p>
+    <p>Last updated 23 December 2026.</p>
+  </section>
+</Base>
+
+<style>
+  .privacy {
+    display: grid;
+    gap: 20px;
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  .privacy p {
+    max-width: 65ch;
+  }
+</style>
