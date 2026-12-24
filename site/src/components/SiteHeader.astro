@@ -68,8 +68,29 @@ const home = (hash: string) => (isHome ? hash : `/${hash}`)
   }
 
   @media (max-width: 520px) {
+    .bar {
+      min-height: 60px;
+    }
+
     .wide {
       display: none;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .word {
+      font-size: 20px;
+    }
+
+    nav {
+      gap: 12px;
+      font-size: 14px;
     }
   }
 </style>

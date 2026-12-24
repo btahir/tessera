@@ -74,14 +74,15 @@ const roles = Object.entries(theme.roles).map(([key, hex]) => ({ label: ROLE_LAB
   ld={ld}
 >
   <article class="plate-page" data-plate={theme.name}>
-    <header class="wrap head">
+    <div class="wrap head">
       <nav class="crumbs mark" aria-label="Breadcrumb"><a href="/#plates">Tessera</a> <span aria-hidden="true">/</span> {wing && <><a href={`/#${wing.id}`}>{wing.name}</a> <span aria-hidden="true">/</span></>} Plate {theme.numeral}</nav>
       <h1>{theme.title}</h1>
       <p class="meaning">“{theme.meaning}”</p>
       <p class="vibe">{vibe.map(word => <span>{word}</span>)}</p>
       <p class="tagline">{theme.tagline}</p>
       {kin && <p class="kinline">{kin}, you will feel at home here.</p>}
-    </header>
+      <p class="head-actions"><a class="button solid" href="#install">Install</a></p>
+    </div>
 
     <div class="wrap">
       <figure class="showcase" data-showcase data-mode="auto" data-words={JSON.stringify(theme.words)}>
@@ -211,7 +212,7 @@ const roles = Object.entries(theme.roles).map(([key, hex]) => ({ label: ROLE_LAB
       </section>
     </div>
 
-    <section class="section install-section">
+    <section class="section install-section" id="install">
       <div class="wrap">
         <div class="section-head">
           <p class="mark">Install</p>
@@ -332,6 +333,10 @@ const roles = Object.entries(theme.roles).map(([key, hex]) => ({ label: ROLE_LAB
 </script>
 
 <style>
+  .head-actions {
+    margin-top: 22px;
+  }
+
   .head {
     display: grid;
     gap: 6px;

@@ -44,6 +44,10 @@ const ways = [
 ---
 
 <div class="install">
+  <div class="send" data-send-box>
+    <button class="button solid" type="button" data-send hidden>Send to my computer</button>
+    <p class="sent" data-send-note aria-live="polite"></p>
+  </div>
   <ol class="ways">
     {
       ways.map((way, index) => (
@@ -207,10 +211,60 @@ const ways = [
     margin-top: 14px;
   }
 
+  .send {
+    margin-bottom: 20px;
+  }
+
+  .send .button {
+    min-height: 44px;
+  }
+
+  .send .button[hidden] {
+    display: none;
+  }
+
+  .sent {
+    margin-top: 10px;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
   @media (max-width: 960px) {
     .ways,
     .after {
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  @media (max-width: 520px) {
+    .copy {
+      min-height: 44px;
+    }
+  }
 </style>
+
+<script>
+  // Touch screens: the install commands run in the desktop app on a computer, so offer to send the page there.
+  const send = document.querySelector<HTMLButtonElement>('[data-send]')
+  const note = document.querySelector<HTMLElement>('[data-send-note]')
+  if (send && matchMedia('(pointer: coarse)').matches) {
+    send.hidden = false
+    send.addEventListener('click', async () => {
+      const url = location.href
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url })
+          return
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url)
+        if (note) note.textContent = 'Link copied. Open it on your computer.'
+      } catch {
+        if (note) note.textContent = `Copy this address to your computer: ${url}`
+      }
+    })
+  }
+</script>
